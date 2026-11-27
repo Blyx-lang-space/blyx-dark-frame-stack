@@ -2,7 +2,7 @@
   "name": "blyx-dark-frame-stack",
   "displayName": "Dark Frame Stack for Blyx",
   "publisher": "RahulChaube",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Acquire a required stack of dark frames and repeat the acquisition when a light leak is detected.",
   "license": "MIT",
   "engines": {

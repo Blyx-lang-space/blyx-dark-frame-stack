@@ -2,7 +2,9 @@
 
 Acquire a required stack of dark frames and repeat the acquisition when a light leak is detected.
 
-Maps, environment and scientific acquisition · framework · 0.1.1
+Maps, environment and scientific acquisition · framework · 0.1.2
+
+Framework bird: White bellbird male.
 
 ## Drive the workflow
 
@@ -32,10 +34,10 @@ blyxc native-run main.blyx -- target 2 dark 0 leak 2 dark 0 dark 0 accept 0
 ## Try the published project
 
 ```sh
-nest demo dark_frame_stack@0.1.1
+nest demo dark_frame_stack@0.1.2
 blyxc native-run dark_frame_stack-demo/main.blyx
 ```
 
-Install with `nest add dark_frame_stack@0.1.1` and import `vendor::dark_frame_stack::dark_frame_stack`.
+Install with `nest add dark_frame_stack@0.1.2` and import `vendor::dark_frame_stack::dark_frame_stack`.
 
 Maintained by Rahul Chaube. [Blyx](https://www.blyx-lang.space) · [GitHub](https://github.com/Rahulchaube1) · [LinkedIn](https://www.linkedin.com/in/rahulchaube1) · [Sponsor](https://github.com/sponsors/Rahulchaube1)
