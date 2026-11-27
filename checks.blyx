@@ -1,0 +1,41 @@
+use std::cli;
+use vendor::dark_frame_stack::dark_frame_stack;
+
+fn main() {
+    let mut state = dark_frame_stack_start();
+    state = dark_frame_stack_step(state, "target", 2.0);
+    println!(dark_frame_stack_command(state));
+    state = dark_frame_stack_step(state, "dark", 0.0);
+    println!(dark_frame_stack_command(state));
+    state = dark_frame_stack_step(state, "leak", 2.0);
+    println!(dark_frame_stack_command(state));
+    state = dark_frame_stack_step(state, "dark", 0.0);
+    println!(dark_frame_stack_command(state));
+    state = dark_frame_stack_step(state, "dark", 0.0);
+    println!(dark_frame_stack_command(state));
+    state = dark_frame_stack_step(state, "accept", 0.0);
+    println!(dark_frame_stack_command(state));
+    println!(len(dark_frame_stack_step([], "bad", 0.0)));
+    println!(dark_frame_stack_command(dark_frame_stack_step(dark_frame_stack_start(), "unrecognized", 0.0)));
+    println!(len(dark_frame_stack_replay(args_new(), [1])));
+    let mut events = args_new();
+    events = args_push(events, "target");
+    events = args_push(events, "dark");
+    events = args_push(events, "leak");
+    events = args_push(events, "dark");
+    events = args_push(events, "dark");
+    events = args_push(events, "accept");
+    println!(dark_frame_stack_command(dark_frame_stack_replay(events, [2, 0, 2, 0, 0, 0])));
+    let branch_0 = dark_frame_stack_step([0, 0, 0], "target", 1.0);
+    println!(at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && dark_frame_stack_command(branch_0) == "collect_darks");
+    let branch_1 = dark_frame_stack_step([1, 2, 0], "dark", 0.0);
+    println!(at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && dark_frame_stack_command(branch_1) == "store_dark");
+    let branch_2 = dark_frame_stack_step([1, 1, 0], "dark", 0.0);
+    println!(at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && dark_frame_stack_command(branch_2) == "compute_master");
+    let branch_3 = dark_frame_stack_step([1, 0, 0], "leak", 1.0);
+    println!(at(branch_3, 0) == 1.0 && at(branch_3, 1) == 1.0 && dark_frame_stack_command(branch_3) == "restart_stack");
+    let branch_4 = dark_frame_stack_step([2, 0, 0], "accept", 0.0);
+    println!(at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && dark_frame_stack_command(branch_4) == "publish_master");
+    let branch_5 = dark_frame_stack_step([2, 0, 0], "reject", 1.0);
+    println!(at(branch_5, 0) == 1.0 && at(branch_5, 1) == 1.0 && dark_frame_stack_command(branch_5) == "restart_stack");
+}

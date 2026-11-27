@@ -1,0 +1,27 @@
+{
+  "dark_frame_stack_start": {
+    "prefix": "dark_frame_stack_start",
+    "body": "dark_frame_stack_start()",
+    "description": "Dark Frame Stack \u00b7 Acquire a required stack of dark frames and repeat the acquisition when a light leak is detected."
+  },
+  "dark_frame_stack_step": {
+    "prefix": "dark_frame_stack_step",
+    "body": "dark_frame_stack_step(${1:snapshot}, ${2:event}, ${3:value})",
+    "description": "Dark Frame Stack \u00b7 Acquire a required stack of dark frames and repeat the acquisition when a light leak is detected."
+  },
+  "dark_frame_stack_command": {
+    "prefix": "dark_frame_stack_command",
+    "body": "dark_frame_stack_command(${1:snapshot})",
+    "description": "Dark Frame Stack \u00b7 Acquire a required stack of dark frames and repeat the acquisition when a light leak is detected."
+  },
+  "dark_frame_stack_replay": {
+    "prefix": "dark_frame_stack_replay",
+    "body": "dark_frame_stack_replay(${1:events}, ${2:values})",
+    "description": "Dark Frame Stack \u00b7 Acquire a required stack of dark frames and repeat the acquisition when a light leak is detected."
+  },
+  "Import dark_frame_stack": {
+    "prefix": "use_dark_frame_stack",
+    "body": "use vendor::dark_frame_stack::dark_frame_stack;",
+    "description": "Import the installed Dark Frame Stack module"
+  }
+}

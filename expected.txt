@@ -1,0 +1,6 @@
+collect_darks
+store_dark
+restart_stack
+store_dark
+compute_master
+publish_master
