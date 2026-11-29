@@ -8,6 +8,9 @@ Maps, environment and scientific acquisition · framework · 0.1.2
 
 Framework bird: White bellbird male.
 
+<!-- blyx-repository-traffic -->
+[![GitHub views, clones, stars and forks for blyx-dark-frame-stack](https://raw.githubusercontent.com/Rahulchaube1/blyxxxx/refs/heads/codex/github-traffic/cards/blyx-dark-frame-stack.svg)](https://github.com/Rahulchaube1/blyxxxx/blob/codex/github-traffic/README.md#blyx-dark-frame-stack)
+
 ## Drive the workflow
 
 Start with `dark_frame_stack_start()`. For each event call `dark_frame_stack_step(snapshot, event, value)`, persist the returned snapshot, and dispatch `dark_frame_stack_command(snapshot)` to your application’s adapter. The host owns I/O, event ordering, duplicate detection and durable command delivery. A matching event produces one command. Rejected events retain the phase and saved quantity. An invalid snapshot yields an empty vector.
