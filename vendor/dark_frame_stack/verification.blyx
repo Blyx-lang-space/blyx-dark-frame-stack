@@ -1,0 +1,64 @@
+// Return zero on success or the one-based number of the first failed installation check.
+use std::cli;
+use dark_frame_stack;
+
+pub fn dark_frame_stack_verify_install() -> i64 {
+    let mut state = dark_frame_stack_start();
+    state = dark_frame_stack_step(state, "target", 2.0);
+    if (dark_frame_stack_command(state)) != "collect_darks" { return 1; }
+    state = dark_frame_stack_step(state, "dark", 0.0);
+    if (dark_frame_stack_command(state)) != "store_dark" { return 2; }
+    state = dark_frame_stack_step(state, "leak", 2.0);
+    if (dark_frame_stack_command(state)) != "restart_stack" { return 3; }
+    state = dark_frame_stack_step(state, "dark", 0.0);
+    if (dark_frame_stack_command(state)) != "store_dark" { return 4; }
+    state = dark_frame_stack_step(state, "dark", 0.0);
+    if (dark_frame_stack_command(state)) != "compute_master" { return 5; }
+    state = dark_frame_stack_step(state, "accept", 0.0);
+    if (dark_frame_stack_command(state)) != "publish_master" { return 6; }
+    if (len(dark_frame_stack_step([], "bad", 0.0))) != 0 { return 7; }
+    if (dark_frame_stack_command(dark_frame_stack_step(dark_frame_stack_start(), "unrecognized", 0.0))) != "reject" { return 8; }
+    if (len(dark_frame_stack_replay(args_new(), [1]))) != 0 { return 9; }
+    let mut events = args_new();
+    events = args_push(events, "target");
+    events = args_push(events, "dark");
+    events = args_push(events, "leak");
+    events = args_push(events, "dark");
+    events = args_push(events, "dark");
+    events = args_push(events, "accept");
+    if (dark_frame_stack_command(dark_frame_stack_replay(events, [2, 0, 2, 0, 0, 0]))) != "publish_master" { return 10; }
+    let branch_0 = dark_frame_stack_step([0, 0, 0], "target", 1.0);
+    if (at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && dark_frame_stack_command(branch_0) == "collect_darks") != true { return 11; }
+    let branch_1 = dark_frame_stack_step([1, 2, 0], "dark", 0.0);
+    if (at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && dark_frame_stack_command(branch_1) == "store_dark") != true { return 12; }
+    let branch_2 = dark_frame_stack_step([1, 1, 0], "dark", 0.0);
+    if (at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && dark_frame_stack_command(branch_2) == "compute_master") != true { return 13; }
+    let branch_3 = dark_frame_stack_step([1, 0, 0], "leak", 1.0);
+    if (at(branch_3, 0) == 1.0 && at(branch_3, 1) == 1.0 && dark_frame_stack_command(branch_3) == "restart_stack") != true { return 14; }
+    let branch_4 = dark_frame_stack_step([2, 0, 0], "accept", 0.0);
+    if (at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && dark_frame_stack_command(branch_4) == "publish_master") != true { return 15; }
+    let branch_5 = dark_frame_stack_step([2, 0, 0], "reject", 1.0);
+    if (at(branch_5, 0) == 1.0 && at(branch_5, 1) == 1.0 && dark_frame_stack_command(branch_5) == "restart_stack") != true { return 16; }
+    0
+}
+
+// Describe a failing installation check without writing to standard output.
+pub fn dark_frame_stack_check_name(code: i64) -> str {
+    if code == 1 { return "target 2.0: collect_darks"; }
+    if code == 2 { return "dark 0.0: store_dark"; }
+    if code == 3 { return "leak 2.0: restart_stack"; }
+    if code == 4 { return "dark 0.0: store_dark"; }
+    if code == 5 { return "dark 0.0: compute_master"; }
+    if code == 6 { return "accept 0.0: publish_master"; }
+    if code == 7 { return "len(dark_frame_stack_step([], \"bad\", 0.0))"; }
+    if code == 8 { return "dark_frame_stack_command(dark_frame_stack_step(dark_frame_stack_start(), \"unrecognized\", 0.0))"; }
+    if code == 9 { return "len(dark_frame_stack_replay(args_new(), [1]))"; }
+    if code == 10 { return "dark_frame_stack_command(dark_frame_stack_replay(events, [2, 0, 2, 0, 0, 0]))"; }
+    if code == 11 { return "at(branch_0, 0) == 1.0 && at(branch_0, 1) == 1.0 && dark_frame_stack_command(branch_0) == \"collect_darks\""; }
+    if code == 12 { return "at(branch_1, 0) == 1.0 && at(branch_1, 1) == 1.0 && dark_frame_stack_command(branch_1) == \"store_dark\""; }
+    if code == 13 { return "at(branch_2, 0) == 2.0 && at(branch_2, 1) == 0.0 && dark_frame_stack_command(branch_2) == \"compute_master\""; }
+    if code == 14 { return "at(branch_3, 0) == 1.0 && at(branch_3, 1) == 1.0 && dark_frame_stack_command(branch_3) == \"restart_stack\""; }
+    if code == 15 { return "at(branch_4, 0) == 3.0 && at(branch_4, 1) == 0.0 && dark_frame_stack_command(branch_4) == \"publish_master\""; }
+    if code == 16 { return "at(branch_5, 0) == 1.0 && at(branch_5, 1) == 1.0 && dark_frame_stack_command(branch_5) == \"restart_stack\""; }
+    ""
+}
