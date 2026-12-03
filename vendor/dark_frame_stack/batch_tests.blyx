@@ -1,0 +1,23 @@
+use std::cli;
+use dark_frame_stack;
+use batch;
+
+fn main() {
+    let first = dark_frame_stack_replay_chunk(dark_frame_stack_start(), args_push(args_push(args_new(), "target"), "unrecognized"), [2.0, 0]);
+    let checkpoint = dark_frame_stack_resume(first);
+    let tail = dark_frame_stack_replay_chunk(checkpoint, args_push(args_push(args_push(args_push(args_push(args_new(), "dark"), "leak"), "dark"), "dark"), "accept"), [0.0, 2.0, 0.0, 0.0, 0.0]);
+    if at(first, 0) != 1.0 || at(first, 1) != 1.0 || dark_frame_stack_command(checkpoint) != "collect_darks" { process_exit(1); }
+    if at(tail, 0) != 0.0 || at(tail, 1) != 5.0 { process_exit(2); }
+    let expected = dark_frame_stack_replay(args_push(args_push(args_push(args_push(args_push(args_push(args_new(), "target"), "dark"), "leak"), "dark"), "dark"), "accept"), [2.0, 0.0, 2.0, 0.0, 0.0, 0.0]);
+    let recovered = dark_frame_stack_resume(tail);
+    if len(recovered) != 3 || dark_frame_stack_command(recovered) != "publish_master" { process_exit(3); }
+    let mut i = 0;
+    while i < 3 { if at(expected, i) != at(recovered, i) { process_exit(4); } i += 1; }
+    let empty = dark_frame_stack_replay_chunk(checkpoint, args_new(), []);
+    if at(empty, 0) != 0.0 || at(empty, 1) != 0.0 || dark_frame_stack_command(dark_frame_stack_resume(empty)) != "collect_darks" { process_exit(5); }
+    if at(dark_frame_stack_replay_chunk(checkpoint, args_new(), [1]), 0) != 2.0 { process_exit(6); }
+    if at(dark_frame_stack_replay_chunk([], args_new(), []), 0) != 3.0 { process_exit(7); }
+    if len(dark_frame_stack_resume([0, 0, -1, 0, 0])) != 0 || len(dark_frame_stack_resume([7, 0, 0, 0, 0])) != 0 { process_exit(8); }
+    let refused = dark_frame_stack_replay_chunk(dark_frame_stack_start(), args_push(args_new(), "unrecognized"), [0]);
+    if at(refused, 0) != 1.0 || at(refused, 1) != 0.0 { process_exit(9); }
+}
