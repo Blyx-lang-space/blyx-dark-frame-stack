@@ -74,3 +74,10 @@ The [Blyx framework editor source](https://github.com/Rahulchaube1/blyxxxx/tree/
 Import `vendor::dark_frame_stack::batch`. Pass the current state, an event list and a parallel numeric vector to `dark_frame_stack_replay_chunk(state, events, values)`. The receipt is `[status, accepted, phase, saved, prior_action]`. Status 0 means every event was accepted. Status 1 identifies the first rejected event at the zero-based index `accepted`. Call `dark_frame_stack_resume(receipt)` to recover the last accepted checkpoint, correct the failed event and submit the remaining input. Unequal input lengths return `[2, 0]`. Invalid starting states return `[3, 0]`.
 
 Run `blyxc native-run vendor/dark_frame_stack/batch_example.blyx` from an extracted Nest package. It accepts the `target` event, stops at an unknown event and resumes from the checkpoint through `accept`. The final command is `publish_master`.
+
+<!-- blyx-window-api -->
+## Retry an overlapping event window
+
+Import `vendor::dark_frame_stack::window`. Start with `dark_frame_stack_cursor()`, then pass the cursor, the first zero-based offset, the events and their values to `dark_frame_stack_replay_window`. Store the returned cursor with your application checkpoint. Resending all or part of the same immutable stream skips every already accepted offset. Give each independent stream its own cursor.
+
+The result contains status, the next absolute offset and the three fields of the framework's state. Status 0 accepts the window, 1 points to the first rejected event, 2 reports a gap and 3 reports an invalid range or unequal input lengths. Offsets fit exactly through 9,007,199,254,740,991. An invalid checkpoint yields an empty vector. The example replays 6 events twice and ends at offset 6 both times.

@@ -1,0 +1,16 @@
+use std::cli;
+use window;
+use dark_frame_stack;
+
+fn main() {
+    let initial = dark_frame_stack_cursor();
+    let first = dark_frame_stack_replay_window(initial, 0, args_push(args_new(), "target"), [2.0]);
+    let remaining = args_push(args_push(args_push(args_push(args_push(args_push(args_new(), "target"), "dark"), "leak"), "dark"), "dark"), "accept");
+    let values = [2.0, 0.0, 2.0, 0.0, 0.0, 0.0];
+    let finished = dark_frame_stack_replay_window(first, 0, remaining, values);
+    let repeated = dark_frame_stack_replay_window(finished, 0, remaining, values);
+    println!(at(first, 1));
+    println!(at(finished, 1));
+    println!(at(repeated, 1));
+    println!(dark_frame_stack_command([at(repeated, 2), at(repeated, 3), at(repeated, 4)]));
+}
